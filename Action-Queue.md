@@ -1,9 +1,6 @@
 Slay the Spire's combat works based on an action queue.
-
 Anything that happens adds actions to the queue, which will take place in order.
-
 When you play a card, it adds some actions to the bottom of the queue. When you end your turn, enemies queue their own actions.
-
 When a relic triggers, it adds actions to the queue.
 
 Using the queue is important to ensure things trigger in the correct order.
