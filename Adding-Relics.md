@@ -1,6 +1,7 @@
 Before working on relics, I would recommend making sure you understand the 
 [action queue](https://github.com/Alchyr/BasicMod/wiki/Action-Queue).
 If you've already read the tutorial on cards, this will likely seem very similar.
+
 ---
 ### Registering Your Relics
 The process of making relics has two steps.
