@@ -3,7 +3,9 @@ Before working on cards, I would recommend making sure you understand the [actio
 The process of making cards has two steps.
 Step 1: Make the card.
 Step 2: Register the card.
-[AutoAdd](https://github.com/daviscook477/BaseMod/wiki/AutoAdd) is a feature of BaseMod that allows you to avoid manually registering every card you make, which is why I'm going over it first.
+
+[AutoAdd](https://github.com/daviscook477/BaseMod/wiki/AutoAdd) 
+is a feature of BaseMod that allows you to avoid manually registering every card you make, which is why I'm going over it first.
 ## Setting up AutoAdd
 First, in your main mod file (the one originally called `BasicMod.java`), add `EditCardsSubscriber` to the subscribers at the top, and then implement the `receiveEditCards` method. You'll know you did it right if you don't have any errors.
 ```java
@@ -24,11 +26,17 @@ Next, put this block of code into `receiveEditCards`.
         .setDefaultSeen(true) //And marks them as seen in the compendium
         .cards(); //Adds the cards
 ```
-You may need to use `Alt+Enter` to import some classes. And you're done! Any cards you make should now be added automatically, as long as they're in the same package as `BaseCard`. This includes sub-packages, like `cards.attacks.SomeCard`. If you want the details of how AutoAdd works, check the [BaseMod wiki page](https://github.com/daviscook477/BaseMod/wiki/AutoAdd) for documentation. This code is made to work with how BasicMod is setup.
+You may need to use `Alt+Enter` to import some classes. And you're done! Any cards you make should now be added automatically, as long as they're in the same package as `BaseCard`. This includes sub-packages, like `cards.attacks.SomeCard`. If you want the details of how AutoAdd works, check the 
+
+[BaseMod wiki page](https://github.com/daviscook477/BaseMod/wiki/AutoAdd) 
+for documentation. This code is made to work with how BasicMod is setup.
+
 ## Making Cards
 You should make your first card from scratch to understand all the parts, but after that feel free to copy and paste it and just change what you need.
 The first step is to make a new class in the `cards` package. For this, we'll start by making a Strike card, since every character *should* have one.
+
 ![image](https://github.com/Alchyr/BasicMod/assets/39511935/ba2e9309-aef8-4ca7-baf6-c567c9fd7492)
+
 You could also organize your cards using packages, such as having a package for basic, common, uncommon, and rare cards, or maybe organizing by type.
 Every card class in Slay the Spire extends from `AbstractCard`. For example, the player's hand is a list of `AbstractCard`s. If something isn't an `AbstractCard`, it can't be in the player's hand. And of course, everywhere else in the game that holds cards.
 Your cards will extend the class `BaseCard`. `BaseCard` is a class that extends `AbstractCard` with some quality-of-life features to make card creation easier. To be specific, `BaseCard extends CustomCard`, which `extends AbstractCard`. The `CustomCard` class has a lot of functionality that is required for custom cards to be displayed properly.
@@ -75,7 +83,8 @@ The constructor of the card is what actually "makes" it. The values you've defin
     }
 ```
 `setDamage` is a methods provided by `BaseCard`. Normally, you would need to set `baseDamage = DAMAGE;`, then override the `upgrade` method to handle adjusting these values correctly when the card is upgraded. `BaseCard` handles upgrade code for you, so all you have to do is set this information up in the constructor. There are similar methods for block and magicNumber (anything other than damage and block), and other card properties.
-Ctrl+Click on `BaseCard` to see everything it offers, or find the details [here at the bottom of this page](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards#details-of-the-basecard-class). For example, to make a card upgrade to innate, you would use `setInnate(false, true);`.
+Ctrl+Click on `BaseCard` to see everything it offers, or find the details 
+[here at the bottom of this page](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards#details-of-the-basecard-class). For example, to make a card upgrade to innate, you would use `setInnate(false, true);`.
 Since this card is specifically a Strike, there's one more thing to add. Basic strikes and all strike cards are "tagged", so that the game knows what they are for the purposes of relics like Pandora's Box, or a card like Perfected Strike. These tags are added by calling `tags.add`.
 ```java
     public Strike() {
@@ -138,7 +147,9 @@ public class Strike extends BaseCard {
 ```
 With that, you have a finished card... almost.
 While your card should appear in-game in the compendium and should also work, it's missing its description, and the image is just a default image that comes with the mod.
+
 ![image](https://user-images.githubusercontent.com/39511935/162578747-603c42e5-c754-466b-9fbb-7893b519555b.png)
+
 # Using the Console to Test Your Card
 If you don't have it enabled, you'll have to do that first. This is done in the in-game "Mods" option from the main menu, choosing BaseMod and opening the Config. [BaseMod Console](https://github.com/daviscook477/BaseMod/wiki/Console)
 The command to add a card is `hand add [id] {cardcount} {upgrades}`
@@ -189,7 +200,9 @@ It's nice to leave the example in to reference later. Next, edit the copy you've
 }
 ```
 If you package and test again, you should be able to see your new card description if you've set it up correctly.
+
 ![image](https://github.com/Alchyr/BasicMod/assets/39511935/d4869736-6025-4cd9-b744-5c6c9d95545d)
+
 [A full explanation of writing card descriptions](#card-descriptions) can be found at the bottom of this page.
 # Card Images
 Last step. Find (or make) a nice image, and crop it down/resize it to 500x380 (that's the size of the game's card images). Then, you can use [this tool](https://github.com/JohnnyBazooka89/StSModdingToolCardImagesCreator) to crop your images correctly. The game renders the images as-is, so if they aren't cropped they'll stick out past the image outline (the rarity banner border).
