@@ -154,11 +154,14 @@ First is the base relic image. This is a 128x128 image, but only the center 64x6
 Next is the large relic image. This is just a 256x256 (twice the size) version of the base relic image. You can make this one first, and then scale it down to create the base relic image. This one should use the same name, but it should go in the `relics/large` folder.
 Last of all is the outline. This should be a 128x128 image very similar to the base relic image, but entirely white and slightly larger. This is rendered underneath the relic in a color based on what character the relic is for. This image goes in the `relics` folder and should have the same name as the relic image, but with `Outline` added. For this example, it would be `MyRelicOutline.png`.
 The large relic image and outline are optional. If the large relic image is excluded, the smaller one will be scaled up instead when necessary, which will result in a blurry image. Not having an outline will just result in the relic not having an outline.
+
 ---
+
 ## Relic Descriptions
 For wording choices, use base game examples where possible.
 The first letters of keywords are capitalized. The word `ALL` is fully capitalized in most cases, such as referring to ALL enemies, or ALL cards in your deck (Apotheosis).
 All keywords must have #y placed in front of them. 
+
 [Keywords from your mod must also be prefixed with your mod ID.](https://github.com/Alchyr/BasicMod/wiki/Keywords)
 Numbers are colored blue by putting #b in front of them. Numbers are shown numerically (0123456789), not by name.
 For energy icons in text, use `[E]`.
