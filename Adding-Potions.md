@@ -58,7 +58,9 @@ public class MyPotion extends BasePotion {
 ```
 `CardHelper.getColor` is a helper method defined by the base game to create a color based on red/green/blue values from 0 to 255. You can define these colors in any way you want, whether using a preexisting color (eg. `Color.GRAY.cpy();`) or using one of the constructors of the Color class (`new Color(`).
 It's important to note that which of these colors you need depends on the shape of the potion. Not all shapes support all three colors. In fact, if you provide a color that isn't supported, an error will occur and your potion will just turn into a Fire Potion. In these cases, you should be able to find an error message in the log explaining the problem, such as this:
+
 ![image](https://github.com/Alchyr/BasicMod/assets/39511935/f83c13bd-52bb-459c-a0dd-52da71a4a7f4)
+
 In this example, the potion has a spots color, but the shape used doesn't support it. To fix this, you would just use `null` for `SPOTS_COLOR`.
 ```java
     private static final Color LIQUID_COLOR = CardHelper.getColor(255, 0, 255);
@@ -92,11 +94,17 @@ If your potion is going to be thrown at an enemy, set `isThrown = true;` and `ta
 
 ## Making the Potion Work
 Right now, your potion class should look something like this:
+
 ![image](https://github.com/Alchyr/BasicMod/assets/39511935/8754e487-af3c-4a20-98db-316ec4db43cd)
+
 Click on the class definition (the line with the error) and hit Alt+Enter. This should give you the option to "Implement methods".
+
 ![image](https://github.com/Alchyr/BasicMod/assets/39511935/ca6bbb1f-cae3-4500-8612-42f4bdfead48)
+
 Choose it. In the window appears, just leave it as-is and click `Ok`.
+
 ![image](https://github.com/Alchyr/BasicMod/assets/39511935/23da15cf-ce38-499c-8da9-9159d8fe3b86)
+
 This should create two empty methods inside the class, `getDescription` and `use`.
 ## Text
 The text for potions is loaded from `PotionStrings.json`, and accessed using the `DESCRIPTIONS` array. You can use this method, defining the text in parts:
