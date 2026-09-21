@@ -1,10 +1,12 @@
-Before working on relics, I would recommend making sure you understand the [action queue](https://github.com/Alchyr/BasicMod/wiki/Action-Queue).
+Before working on relics, I would recommend making sure you understand the 
+[action queue](https://github.com/Alchyr/BasicMod/wiki/Action-Queue).
 If you've already read the tutorial on cards, this will likely seem very similar.
 ---
 ### Registering Your Relics
 The process of making relics has two steps.
 Step 1: Make the relic.
 Step 2: Register the relic.
+
 [AutoAdd](https://github.com/daviscook477/BaseMod/wiki/AutoAdd) is a feature of BaseMod that allows you to avoid manually registering every relic you make.
 ## Setting up AutoAdd for relics
 First, in your main mod file, add `EditRelicsSubscriber` to the subscribers at the top, and then implement the `receiveEditRelics` method.
@@ -37,12 +39,15 @@ AutoAdd for relics is a bit more complicated than AutoAdd for cards. All cards a
             });
     }
 ```
-You may need to use `Alt+Enter` to import some classes. Any relics you make should now be added automatically, as long as they're in the same package as `BaseRelic`. This includes sub-packages. If you want the details of how AutoAdd works, check the [BaseMod wiki page](https://github.com/daviscook477/BaseMod/wiki/AutoAdd) for documentation. This code is made to work with how BasicMod is setup and will require changes if you are not using BasicMod.
+You may need to use `Alt+Enter` to import some classes. Any relics you make should now be added automatically, as long as they're in the same package as `BaseRelic`. This includes sub-packages. If you want the details of how AutoAdd works, check the 
+[BaseMod wiki page](https://github.com/daviscook477/BaseMod/wiki/AutoAdd) for documentation. This code is made to work with how BasicMod is setup and will require changes if you are not using BasicMod.
 If you make relics that don't extend the `BaseRelic` class, they will not be registered by this AutoAdd. You can register them manually with `BaseMod.addRelic/addRelicToCustomPool(new YourRelic(), pool)` or set up AutoAdd differently.
 ## Making Relics
 You should make your first relic from scratch to understand all the parts, but after that feel free to copy and paste it and just change what you need.
 The first step is to make a new class in the `relics` package.
+
 ![image](https://user-images.githubusercontent.com/39511935/164163995-02b8751c-cc4b-4ce8-bf00-f0253d3f6ad8.png)
+
 You could also organize your relics using packages, such as having a package for common, uncommon, and rare relics.
 All relics in the game extend from `AbstractRelic`, the class used as the base for every relic. The `BaseRelic` class is an abstract class with some small features to make it easier to create relics. The main point is that it stores information that the previously set up `AutoAdd` can use to register the relic with BaseMod correctly.
 ```java
@@ -79,7 +84,7 @@ public class MyRelic extends BaseRelic {
     }
 }
 ```
-@@ -148,7 +148,7 @@ public class MyRelic extends BaseRelic {
+public class MyRelic extends BaseRelic {
     private static final int STRENGTH = 10; //For convenience of changing it later and clearly knowing what the number means instead of just having a 10 sitting around in the code.
 
     public MyRelic() {
@@ -139,7 +144,9 @@ Then in `getUpdatedDescription`, you would use `String.format`.
     }
 ```
 You should now be able to test the relic, though it will have a placeholder image. [A full explanation of how relic text should be formatted will be at the end.](#relic-descriptions)
+
 ![image](https://github.com/Alchyr/BasicMod/assets/39511935/31330731-d7cb-4011-b354-f46717a19244)
+
 ## Adding an Image
 A relic has up to 3 images, but only one of them is required. The outline image is strongly recommended, especially for character-specific relics. Without them the relics tend to look a bit mismatched stylistically.
 The example filenames here are based on a relic with `private static final String NAME = "MyRelic";`.
@@ -151,7 +158,8 @@ The large relic image and outline are optional. If the large relic image is excl
 ## Relic Descriptions
 For wording choices, use base game examples where possible.
 The first letters of keywords are capitalized. The word `ALL` is fully capitalized in most cases, such as referring to ALL enemies, or ALL cards in your deck (Apotheosis).
-All keywords must have #y placed in front of them. [Keywords from your mod must also be prefixed with your mod ID.](https://github.com/Alchyr/BasicMod/wiki/Keywords)
+All keywords must have #y placed in front of them. 
+[Keywords from your mod must also be prefixed with your mod ID.](https://github.com/Alchyr/BasicMod/wiki/Keywords)
 Numbers are colored blue by putting #b in front of them. Numbers are shown numerically (0123456789), not by name.
 For energy icons in text, use `[E]`.
 You can use `[#rrggbb]red/green/blue[]` hex color codes to color text whatever color you want. Be aware that coloring text this way will prevent keywords from being detected.
